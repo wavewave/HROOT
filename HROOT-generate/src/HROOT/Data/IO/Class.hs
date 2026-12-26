@@ -58,7 +58,7 @@ tDirectoryFile =
     [tDirectory]
     []
 
-{-  Virtual (cppclass_ "TList") "GetListOfKeys" []  -}
+{-  Virtual FFIInterruptible (cppclass_ "TList") "GetListOfKeys" []  -}
 
 tFile :: Class
 tFile =

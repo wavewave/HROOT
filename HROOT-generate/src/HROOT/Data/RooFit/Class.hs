@@ -27,6 +27,7 @@ import FFICXX.Generate.Type.Config
     ModuleUnitImports (..),
     modImports,
   )
+import FFICXX.Runtime.Types (FFISafety (..))
 import HROOT.Data.Core.Class (deletable, tNamed, tObject)
 import HROOT.Data.Hist.Class (tH1)
 import HROOT.Data.Math.Class (tRandom)
@@ -89,12 +90,12 @@ rooAbsReal =
   roofitclass
     "RooAbsReal"
     [rooAbsArg]
-    [ Virtual double_ "getVal" [cppclass rooArgSet "set"] Nothing,
-      Virtual double_ "analyticalIntegral" [int "code", cstring "rangeName"] Nothing,
-      Virtual (cppclass_ rooAbsReal) "createProfile" [cppclassref rooArgSet "paramsOfInterest"] Nothing,
-      Virtual (cppclass_ rooAbsReal) "createIntegral" [cppclassref rooArgSet "iset"] Nothing,
-      Virtual (cppclass_ rooPlot) "plotOn" [cppclass rooPlot "frame"] (Just "plotOn_rooAbsReal"),
-      Virtual (cppclass_ tH1) "createHistogram" [cstring "varNameList"] Nothing
+    [ Virtual FFIInterruptible double_ "getVal" [cppclass rooArgSet "set"] Nothing,
+      Virtual FFIInterruptible double_ "analyticalIntegral" [int "code", cstring "rangeName"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooAbsReal) "createProfile" [cppclassref rooArgSet "paramsOfInterest"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooAbsReal) "createIntegral" [cppclassref rooArgSet "iset"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooPlot) "plotOn" [cppclass rooPlot "frame"] (Just "plotOn_rooAbsReal"),
+      Virtual FFIInterruptible (cppclass_ tH1) "createHistogram" [cstring "varNameList"] Nothing
     ]
 
 rooAbsLValue :: Class
@@ -116,7 +117,7 @@ rooAbsRealLValue =
   roofitclass
     "RooAbsRealLValue"
     [rooAbsReal, rooAbsLValue]
-    [ Virtual (cppclass_ rooPlot) "frame" [] Nothing
+    [ Virtual FFIInterruptible (cppclass_ rooPlot) "frame" [] Nothing
     ]
 
 rooRealVar :: Class
@@ -125,7 +126,7 @@ rooRealVar =
     "RooRealVar"
     [rooAbsRealLValue]
     [ Constructor [cstring "name", cstring "title", double "value", double "minValue", double "maxValue", cstring "unit"] Nothing,
-      Virtual void_ "setVal" [double "value"] Nothing
+      Virtual FFIInterruptible void_ "setVal" [double "value"] Nothing
     ]
 
 rooAbsData :: Class
@@ -133,11 +134,11 @@ rooAbsData =
   roofitclass
     "RooAbsData"
     [tNamed, rooPrintable]
-    [ Virtual (cppclass_ rooPlot) "plotOn" [cppclass rooPlot "frame"] Nothing,
-      Virtual (cppclass_ rooPlot) "statOn" [cppclass rooPlot "frame"] Nothing,
-      Virtual (cppclass_ tH1) "createHistogram" [cstring "varNameList"] (Just "createHistogram_RooAbsData"),
+    [ Virtual FFIInterruptible (cppclass_ rooPlot) "plotOn" [cppclass rooPlot "frame"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooPlot) "statOn" [cppclass rooPlot "frame"] Nothing,
+      Virtual FFIInterruptible (cppclass_ tH1) "createHistogram" [cstring "varNameList"] (Just "createHistogram_RooAbsData"),
       -- [cstring "name", cppclassref rooAbsRealLValue "xvar" ] "createHistogram_RooAbsData"
-      Virtual (cppclass_ rooAbsData) "get" [] (Just "get_RooAbsData")
+      Virtual FFIInterruptible (cppclass_ rooAbsData) "get" [] (Just "get_RooAbsData")
     ]
 
 rooDirItem :: Class
@@ -161,17 +162,17 @@ rooAbsPdf =
   roofitclass
     "RooAbsPdf"
     [rooAbsReal]
-    [ Virtual (cppclass_ rooDataSet) "generate" [cppclassref rooArgSet "whatVars", int "nEvent"] Nothing,
-      Virtual (cppclass_ rooDataSet) "generate" [cppclassref rooArgSet "whatVars", cppclassref rooDataSet "prototype", int "nEvents", bool "verbose", bool "randProtoOrder", bool "resampleProto"] (Just "generate_proto"),
-      Virtual (cppclass_ rooDataHist) "generateBinned" [cppclassref rooArgSet "whatVars", double "nEvents" {-, cppclassref rooCmdArg "arg1" -}] Nothing,
-      Virtual void_ "generateEvent" [int "code"] Nothing,
-      Virtual int_ "getGenerator" [cppclassref rooArgSet "directVars", cppclassref rooArgSet "generateVars", bool "staticInitOK"] Nothing,
-      Virtual (cppclass_ rooFitResult) "fitTo" [cppclassref rooAbsData "dat"] Nothing,
-      Virtual (cppclass_ rooAbsReal) "createNLL" [cppclassref rooAbsData "dat"] Nothing,
-      Virtual (cppclass_ rooAbsPdf) "createProjection" [cppclassref rooArgSet "iset"] Nothing,
-      Virtual (cppclass_ rooAbsReal) "createCdf" [cppclassref rooArgSet "iset"] Nothing,
+    [ Virtual FFIInterruptible (cppclass_ rooDataSet) "generate" [cppclassref rooArgSet "whatVars", int "nEvent"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooDataSet) "generate" [cppclassref rooArgSet "whatVars", cppclassref rooDataSet "prototype", int "nEvents", bool "verbose", bool "randProtoOrder", bool "resampleProto"] (Just "generate_proto"),
+      Virtual FFIInterruptible (cppclass_ rooDataHist) "generateBinned" [cppclassref rooArgSet "whatVars", double "nEvents" {-, cppclassref rooCmdArg "arg1" -}] Nothing,
+      Virtual FFIInterruptible void_ "generateEvent" [int "code"] Nothing,
+      Virtual FFIInterruptible int_ "getGenerator" [cppclassref rooArgSet "directVars", cppclassref rooArgSet "generateVars", bool "staticInitOK"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooFitResult) "fitTo" [cppclassref rooAbsData "dat"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooAbsReal) "createNLL" [cppclassref rooAbsData "dat"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooAbsPdf) "createProjection" [cppclassref rooArgSet "iset"] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooAbsReal) "createCdf" [cppclassref rooArgSet "iset"] Nothing,
       -- ExtendMode
-      Virtual double_ "expectedEvents" [cppclassref rooArgSet "nset"] Nothing
+      Virtual FFIInterruptible double_ "expectedEvents" [cppclassref rooArgSet "nset"] Nothing
     ]
 
 rooHistPdf :: Class
@@ -201,10 +202,10 @@ rooAbsCollection =
   roofitclass
     "RooAbsCollection"
     [tObject, rooPrintable]
-    [ Virtual bool_ "add" [cppclassref rooAbsArg "var", bool "silent"] Nothing,
-      Virtual bool_ "add" [cppclassref rooAbsCollection "list", bool "silent"] (Just "addCollection"),
-      Virtual (cppclass_ rooAbsArg) "addClone" [cppclassref rooAbsArg "var", bool "silent"] Nothing,
-      NonVirtual (cppclass_ rooAbsArg) "find" [cstring "name"] Nothing
+    [ Virtual FFIInterruptible bool_ "add" [cppclassref rooAbsArg "var", bool "silent"] Nothing,
+      Virtual FFIInterruptible bool_ "add" [cppclassref rooAbsCollection "list", bool "silent"] (Just "addCollection"),
+      Virtual FFIInterruptible (cppclass_ rooAbsArg) "addClone" [cppclassref rooAbsArg "var", bool "silent"] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooAbsArg) "find" [cstring "name"] Nothing
     ]
 
 rooArgList :: Class
@@ -220,7 +221,7 @@ rooArgSet =
     "RooArgSet"
     [rooAbsCollection]
     [ Constructor [cstring "name"] Nothing,
-      NonVirtual bool_ "setRealValue" [cstring "name", double "newVal", bool "verbose"] Nothing
+      NonVirtual FFIInterruptible bool_ "setRealValue" [cstring "name", double "newVal", bool "verbose"] Nothing
     ]
 
 rooRandom :: Class
@@ -228,7 +229,7 @@ rooRandom =
   roofitclass
     "RooRandom"
     []
-    [Static (cppclass_ tRandom) "randomGenerator" [] Nothing]
+    [Static FFIInterruptible (cppclass_ tRandom) "randomGenerator" [] Nothing]
 
 rooWorkspace :: Class
 rooWorkspace =
@@ -236,20 +237,20 @@ rooWorkspace =
     "RooWorkspace"
     [tNamed]
     [ Constructor [] Nothing,
-      NonVirtual bool_ "defineSet" [cstring "name", cstring "contentList"] Nothing,
-      NonVirtual bool_ "writeToFile" [cstring "fileName", bool "recreate"] Nothing,
-      NonVirtual void_ "factory" [cstring "expr"] Nothing, -- very unfortunate painful way
-      NonVirtual (cppclass_ rooAbsPdf) "pdf" [cstring "name"] Nothing,
-      NonVirtual (cppclass_ rooAbsData) "data" [cstring "name"] Nothing,
-      NonVirtual (cppclass_ rooRealVar) "var" [cstring "name"] Nothing,
-      NonVirtual (cppclass_ rooArgSet) "set" [cstring "name"] Nothing,
-      NonVirtual (cppclass_ rooAbsReal) "function" [cstring "name"] Nothing,
-      NonVirtual (cppclass_ rooCategory) "cat" [cstring "name"] Nothing,
-      NonVirtual (cppclass_ rooAbsCategory) "catfunc" [cstring "name"] Nothing,
-      NonVirtual (cppclass_ rooAbsArg) "arg" [cstring "name"] Nothing,
+      NonVirtual FFIInterruptible bool_ "defineSet" [cstring "name", cstring "contentList"] Nothing,
+      NonVirtual FFIInterruptible bool_ "writeToFile" [cstring "fileName", bool "recreate"] Nothing,
+      NonVirtual FFIInterruptible void_ "factory" [cstring "expr"] Nothing, -- very unfortunate painful way
+      NonVirtual FFIInterruptible (cppclass_ rooAbsPdf) "pdf" [cstring "name"] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooAbsData) "data" [cstring "name"] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooRealVar) "var" [cstring "name"] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooArgSet) "set" [cstring "name"] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooAbsReal) "function" [cstring "name"] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooCategory) "cat" [cstring "name"] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooAbsCategory) "catfunc" [cstring "name"] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooAbsArg) "arg" [cstring "name"] Nothing,
       -- components
       -- componentIterator
-      NonVirtual (cppclass_ tObject) "obj" [cstring "name"] Nothing
+      NonVirtual FFIInterruptible (cppclass_ tObject) "obj" [cstring "name"] Nothing
     ]
 
 rooDataSet :: Class
@@ -257,13 +258,13 @@ rooDataSet =
   roofitclass
     "RooDataSet"
     [rooAbsData, rooDirItem]
-    [ Virtual (cppclass_ rooAbsArg) "addColumn" [cppclassref rooAbsArg "var", bool "adjustRange"] Nothing
+    [ Virtual FFIInterruptible (cppclass_ rooAbsArg) "addColumn" [cppclassref rooAbsArg "var", bool "adjustRange"] Nothing
     ]
 
 {-
 rooCmdArg :: Class
 rooCmdArg = roofitclass "RooCmdArg" [tNamed] mempty
-            [ Static slecppclass_ rooCmdArg
+            [ Static FFIInterruptible slecppclass_ rooCmdArg
             ]
 
 -}

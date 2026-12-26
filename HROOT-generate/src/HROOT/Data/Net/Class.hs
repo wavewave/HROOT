@@ -16,6 +16,7 @@ import FFICXX.Generate.Type.Config
     modImports,
   )
 --
+import FFICXX.Runtime.Types (FFISafety (..))
 import HROOT.Data.Core.Class (tNamed)
 
 netcabal :: Cabal
@@ -57,7 +58,7 @@ tHttpServer =
     "THttpServer"
     [tNamed]
     [ Constructor [cstring "engine"] Nothing,
-      NonVirtual void_ "SetReadOnly" [bool "readonly"] Nothing
+      NonVirtual FFIInterruptible void_ "SetReadOnly" [bool "readonly"] Nothing
     ]
 
 net_classes :: [Class]
