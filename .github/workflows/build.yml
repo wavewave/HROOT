@@ -1,0 +1,34 @@
+name: Build
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc: [ghc9103, ghc9142]
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+      - name: Install nix
+        uses: cachix/install-nix-action@v31
+      - name: Build HROOT-generate
+        run: |
+          nix build --print-build-logs .#${{ matrix.ghc }}.HROOT-generate
+      - name: Build HROOT packages
+        run: |
+          nix build --keep-going --print-build-logs \
+            .#${{ matrix.ghc }}.HROOT-core \
+            .#${{ matrix.ghc }}.HROOT-hist \
+            .#${{ matrix.ghc }}.HROOT-graf \
+            .#${{ matrix.ghc }}.HROOT-io \
+            .#${{ matrix.ghc }}.HROOT-math \
+            .#${{ matrix.ghc }}.HROOT-net \
+            .#${{ matrix.ghc }}.HROOT-tree \
+            .#${{ matrix.ghc }}.HROOT-RooFit \
+            .#${{ matrix.ghc }}.HROOT-RooFit-RooStats \
+            .#${{ matrix.ghc }}.HROOT

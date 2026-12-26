@@ -28,6 +28,7 @@ import FFICXX.Generate.Type.Config
     ModuleUnitImports (..),
     modImports,
   )
+import FFICXX.Runtime.Types (FFISafety (..))
 import HROOT.Data.Core.Class
   ( deletable,
     tAtt3D,
@@ -136,10 +137,10 @@ tCanvas =
     "TCanvas"
     [tPad]
     [ Constructor [cstring "name", cstring "title", int "ww", int "wh"] Nothing,
-      Virtual void_ "ToggleEditor" [] Nothing,
-      Virtual void_ "ToggleEventStatus" [] Nothing,
-      Virtual void_ "ToggleToolBar" [] Nothing,
-      Virtual void_ "ToggleToolTips" [] Nothing
+      Virtual FFIInterruptible void_ "ToggleEditor" [] Nothing,
+      Virtual FFIInterruptible void_ "ToggleEventStatus" [] Nothing,
+      Virtual FFIInterruptible void_ "ToggleToolBar" [] Nothing,
+      Virtual FFIInterruptible void_ "ToggleToolTips" [] Nothing
     ]
 
 tCrown :: Class
@@ -208,22 +209,22 @@ tLine =
     "TLine"
     [tObject, tAttLine]
     [ Constructor [double "x1", double "y1", double "x2", double "y2"] Nothing,
-      Virtual (cppclass_ tLine) "DrawLine" [double "x1", double "y1", double "x2", double "y2"] Nothing,
-      Virtual (cppclass_ tLine) "DrawLineNDC" [double "x1", double "y1", double "x2", double "y2"] Nothing,
-      NonVirtual double_ "GetX1" [] Nothing,
-      NonVirtual double_ "GetX2" [] Nothing,
-      NonVirtual double_ "GetY1" [] Nothing,
-      NonVirtual double_ "GetY2" [] Nothing,
-      NonVirtual bool_ "IsHorizontal" [] Nothing,
-      NonVirtual bool_ "IsVertical" [] Nothing,
-      Virtual void_ "PaintLine" [double "x1", double "y1", double "x2", double "y2"] Nothing,
-      Virtual void_ "PaintLineNDC" [double "u1", double "v1", double "u2", double "v2"] Nothing,
-      NonVirtual void_ "SetHorizontal" [bool "set"] Nothing,
-      NonVirtual void_ "SetVertical" [bool "set"] Nothing,
-      Virtual void_ "SetX1" [double "x1"] Nothing,
-      Virtual void_ "SetX2" [double "x2"] Nothing,
-      Virtual void_ "SetY1" [double "y1"] Nothing,
-      Virtual void_ "SetY2" [double "y2"] Nothing
+      Virtual FFIInterruptible (cppclass_ tLine) "DrawLine" [double "x1", double "y1", double "x2", double "y2"] Nothing,
+      Virtual FFIInterruptible (cppclass_ tLine) "DrawLineNDC" [double "x1", double "y1", double "x2", double "y2"] Nothing,
+      NonVirtual FFIInterruptible double_ "GetX1" [] Nothing,
+      NonVirtual FFIInterruptible double_ "GetX2" [] Nothing,
+      NonVirtual FFIInterruptible double_ "GetY1" [] Nothing,
+      NonVirtual FFIInterruptible double_ "GetY2" [] Nothing,
+      NonVirtual FFIInterruptible bool_ "IsHorizontal" [] Nothing,
+      NonVirtual FFIInterruptible bool_ "IsVertical" [] Nothing,
+      Virtual FFIInterruptible void_ "PaintLine" [double "x1", double "y1", double "x2", double "y2"] Nothing,
+      Virtual FFIInterruptible void_ "PaintLineNDC" [double "u1", double "v1", double "u2", double "v2"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetHorizontal" [bool "set"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetVertical" [bool "set"] Nothing,
+      Virtual FFIInterruptible void_ "SetX1" [double "x1"] Nothing,
+      Virtual FFIInterruptible void_ "SetX2" [double "x2"] Nothing,
+      Virtual FFIInterruptible void_ "SetY1" [double "y1"] Nothing,
+      Virtual FFIInterruptible void_ "SetY2" [double "y2"] Nothing
     ]
 
 ----------------
@@ -236,10 +237,10 @@ tMarker =
     "TMarker"
     [tObject, tAttMarker, tAttBBox2D]
     [ Constructor [double "x", double "y", int "marker"] Nothing,
-      NonVirtual double_ "GetX" [] Nothing,
-      NonVirtual double_ "GetY" [] Nothing,
-      Virtual void_ "SetX" [double "x"] Nothing,
-      Virtual void_ "SetY" [double "y"] Nothing
+      NonVirtual FFIInterruptible double_ "GetX" [] Nothing,
+      NonVirtual FFIInterruptible double_ "GetY" [] Nothing,
+      Virtual FFIInterruptible void_ "SetX" [double "x"] Nothing,
+      Virtual FFIInterruptible void_ "SetY" [double "y"] Nothing
     ]
 
 ----------------
@@ -252,10 +253,10 @@ tPad =
     "TPad"
     [tVirtualPad]
     [ Constructor [cstring "name", cstring "title", double "xlow", double "ylow", double "xup", double "yup"] Nothing,
-      Virtual (cppclass_ tH1F) "DrawFrame" [double "xmin", double "ymin", double "xmax", double "ymax", cstring "title"] Nothing,
-      Virtual (cppclass_ tView) "GetView" [] Nothing,
-      Virtual void_ "SetView" [] (Just "SetView0"),
-      Virtual void_ "SetView" [cppclass tView "view"] Nothing
+      Virtual FFIInterruptible (cppclass_ tH1F) "DrawFrame" [double "xmin", double "ymin", double "xmax", double "ymax", cstring "title"] Nothing,
+      Virtual FFIInterruptible (cppclass_ tView) "GetView" [] Nothing,
+      Virtual FFIInterruptible void_ "SetView" [] (Just "SetView0"),
+      Virtual FFIInterruptible void_ "SetView" [cppclass tView "view"] Nothing
     ]
 
 tPCON :: Class
@@ -311,22 +312,22 @@ tView =
       class_protected = Protected [],
       class_alias = Nothing,
       class_funcs =
-        [ Virtual void_ "Front" [] Nothing,
-          Virtual void_ "FrontView" [cppclass tVirtualPad "pad"] Nothing,
-          Virtual double_ "GetLatitude" [] Nothing,
-          Virtual double_ "GetLongitude" [] Nothing,
-          Virtual double_ "GetPsi" [] Nothing,
-          Virtual bool_ "IsViewChanged" [] Nothing,
-          Virtual void_ "RotateView" [double "phi", double "theta"] Nothing,
-          Virtual void_ "SetLatitude" [double "latitude"] Nothing,
-          Virtual void_ "SetLongitude" [double "longitude"] Nothing,
-          Virtual void_ "SetPsi" [double "psi"] Nothing,
-          Virtual void_ "SetView" [double "longitude", double "latitude", double "psi", intref "irep"] (Just "SetView1"),
-          Virtual void_ "SetViewChanged" [bool "flag"] Nothing,
-          Virtual void_ "Side" [] Nothing,
-          Virtual void_ "SideView" [cppclass tVirtualPad "pad"] Nothing,
-          Virtual void_ "Top" [] Nothing,
-          Virtual void_ "TopView" [cppclass tVirtualPad "pad"] Nothing
+        [ Virtual FFIInterruptible void_ "Front" [] Nothing,
+          Virtual FFIInterruptible void_ "FrontView" [cppclass tVirtualPad "pad"] Nothing,
+          Virtual FFIInterruptible double_ "GetLatitude" [] Nothing,
+          Virtual FFIInterruptible double_ "GetLongitude" [] Nothing,
+          Virtual FFIInterruptible double_ "GetPsi" [] Nothing,
+          Virtual FFIInterruptible bool_ "IsViewChanged" [] Nothing,
+          Virtual FFIInterruptible void_ "RotateView" [double "phi", double "theta"] Nothing,
+          Virtual FFIInterruptible void_ "SetLatitude" [double "latitude"] Nothing,
+          Virtual FFIInterruptible void_ "SetLongitude" [double "longitude"] Nothing,
+          Virtual FFIInterruptible void_ "SetPsi" [double "psi"] Nothing,
+          Virtual FFIInterruptible void_ "SetView" [double "longitude", double "latitude", double "psi", intref "irep"] (Just "SetView1"),
+          Virtual FFIInterruptible void_ "SetViewChanged" [bool "flag"] Nothing,
+          Virtual FFIInterruptible void_ "Side" [] Nothing,
+          Virtual FFIInterruptible void_ "SideView" [cppclass tVirtualPad "pad"] Nothing,
+          Virtual FFIInterruptible void_ "Top" [] Nothing,
+          Virtual FFIInterruptible void_ "TopView" [cppclass tVirtualPad "pad"] Nothing
         ],
       class_vars = [],
       class_tmpl_funcs = [],

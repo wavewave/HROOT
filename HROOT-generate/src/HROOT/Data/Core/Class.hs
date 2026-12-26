@@ -45,6 +45,7 @@ import FFICXX.Generate.Type.Config
     ModuleUnitImports (..),
     modImports,
   )
+import FFICXX.Runtime.Types (FFISafety (..))
 
 ------------------------
 -- import from stdcxx --
@@ -154,7 +155,7 @@ tApplication =
     "TApplication"
     [tObject, tQObject]
     [ Constructor [cstring "appClassName", intp "argc", charpp "argv"] Nothing,
-      Virtual void_ "Run" [bool "retrn"] Nothing
+      Virtual FFIInterruptible void_ "Run" [bool "retrn"] Nothing
     ]
 
 tArray :: Class
@@ -162,10 +163,10 @@ tArray =
   coreclass
     "TArray"
     [deletable]
-    [ Virtual double_ "GetAt" [int "i"] Nothing,
-      NonVirtual int_ "GetSize" [] Nothing,
-      Virtual void_ "Set" [int "n"] (Just "SetArray"),
-      Virtual void_ "SetAt" [double "v", int "i"] Nothing
+    [ Virtual FFIInterruptible double_ "GetAt" [int "i"] Nothing,
+      NonVirtual FFIInterruptible int_ "GetSize" [] Nothing,
+      Virtual FFIInterruptible void_ "Set" [int "n"] (Just "SetArray"),
+      Virtual FFIInterruptible void_ "SetAt" [double "v", int "i"] Nothing
     ]
 
 tArrayC :: Class
@@ -180,8 +181,8 @@ tArrayD =
   coreclass
     "TArrayD"
     [tArray]
-    [ NonVirtual double_ "At" [int "i"] Nothing,
-      NonVirtual (cstar_ CTDouble) "GetArray" [] Nothing
+    [ NonVirtual FFIInterruptible double_ "At" [int "i"] Nothing,
+      NonVirtual FFIInterruptible (cstar_ CTDouble) "GetArray" [] Nothing
     ]
 
 tArrayF :: Class
@@ -232,28 +233,28 @@ tAttAxis =
     "TAttAxis"
     [deletable]
     [ Constructor [] Nothing,
-      Virtual int_ "GetNdivisions" [] Nothing,
-      Virtual short_ "GetAxisColor" [] Nothing,
-      Virtual short_ "GetLabelColor" [] Nothing,
-      Virtual short_ "GetLabelFont" [] Nothing,
-      Virtual float_ "GetLabelOffset" [] Nothing,
-      Virtual float_ "GetLabelSize" [] Nothing,
-      Virtual float_ "GetTitleOffset" [] Nothing,
-      Virtual float_ "GetTitleSize" [] Nothing,
-      Virtual float_ "GetTickLength" [] Nothing,
-      Virtual short_ "GetTitleFont" [] Nothing,
+      Virtual FFIInterruptible int_ "GetNdivisions" [] Nothing,
+      Virtual FFIInterruptible short_ "GetAxisColor" [] Nothing,
+      Virtual FFIInterruptible short_ "GetLabelColor" [] Nothing,
+      Virtual FFIInterruptible short_ "GetLabelFont" [] Nothing,
+      Virtual FFIInterruptible float_ "GetLabelOffset" [] Nothing,
+      Virtual FFIInterruptible float_ "GetLabelSize" [] Nothing,
+      Virtual FFIInterruptible float_ "GetTitleOffset" [] Nothing,
+      Virtual FFIInterruptible float_ "GetTitleSize" [] Nothing,
+      Virtual FFIInterruptible float_ "GetTickLength" [] Nothing,
+      Virtual FFIInterruptible short_ "GetTitleFont" [] Nothing,
       -- omit..
-      Virtual void_ "SetNdivisions" [int "n", bool "optim"] Nothing,
-      Virtual void_ "SetAxisColor" [short "color"] Nothing,
-      Virtual void_ "SetLabelColor" [short "color"] Nothing,
-      Virtual void_ "SetLabelFont" [short "font"] Nothing,
-      Virtual void_ "SetLabelOffset" [float "offset"] Nothing,
-      Virtual void_ "SetLabelSize" [float "size"] Nothing,
-      Virtual void_ "SetTickLength" [float "length"] Nothing,
-      Virtual void_ "SetTitleOffset" [float "offset"] Nothing,
-      Virtual void_ "SetTitleSize" [float "size"] Nothing,
-      Virtual void_ "SetTitleColor" [short "color"] Nothing,
-      Virtual void_ "SetTitleFont" [short "font"] Nothing
+      Virtual FFIInterruptible void_ "SetNdivisions" [int "n", bool "optim"] Nothing,
+      Virtual FFIInterruptible void_ "SetAxisColor" [short "color"] Nothing,
+      Virtual FFIInterruptible void_ "SetLabelColor" [short "color"] Nothing,
+      Virtual FFIInterruptible void_ "SetLabelFont" [short "font"] Nothing,
+      Virtual FFIInterruptible void_ "SetLabelOffset" [float "offset"] Nothing,
+      Virtual FFIInterruptible void_ "SetLabelSize" [float "size"] Nothing,
+      Virtual FFIInterruptible void_ "SetTickLength" [float "length"] Nothing,
+      Virtual FFIInterruptible void_ "SetTitleOffset" [float "offset"] Nothing,
+      Virtual FFIInterruptible void_ "SetTitleSize" [float "size"] Nothing,
+      Virtual FFIInterruptible void_ "SetTitleColor" [short "color"] Nothing,
+      Virtual FFIInterruptible void_ "SetTitleFont" [short "font"] Nothing
     ]
 
 tAttBBox :: Class
@@ -272,11 +273,11 @@ tAttBBox2D =
       class_protected = Protected [],
       class_alias = Nothing,
       class_funcs =
-        [ Virtual (cppclasscopy_ rectangle_t) "GetBBox" [] Nothing,
-          Virtual void_ "SetBBoxX1" [int "x"] Nothing,
-          Virtual void_ "SetBBoxX2" [int "x"] Nothing,
-          Virtual void_ "SetBBoxY1" [int "y"] Nothing,
-          Virtual void_ "SetBBoxY2" [int "y"] Nothing
+        [ Virtual FFIInterruptible (cppclasscopy_ rectangle_t) "GetBBox" [] Nothing,
+          Virtual FFIInterruptible void_ "SetBBoxX1" [int "x"] Nothing,
+          Virtual FFIInterruptible void_ "SetBBoxX2" [int "x"] Nothing,
+          Virtual FFIInterruptible void_ "SetBBoxY1" [int "y"] Nothing,
+          Virtual FFIInterruptible void_ "SetBBoxY2" [int "y"] Nothing
         ],
       class_vars = [],
       class_tmpl_funcs = []
@@ -296,8 +297,8 @@ tAttFill =
     "TAttFill"
     [deletable]
     [ Constructor [short "fcolor", short "fstyle"] Nothing,
-      Virtual void_ "SetFillColor" [int "color"] Nothing,
-      Virtual void_ "SetFillStyle" [int "style"] Nothing
+      Virtual FFIInterruptible void_ "SetFillColor" [int "color"] Nothing,
+      Virtual FFIInterruptible void_ "SetFillStyle" [int "style"] Nothing
     ]
 
 tAttLine :: Class
@@ -306,17 +307,17 @@ tAttLine =
     "TAttLine"
     [deletable]
     [ Constructor [short "lcolor", short "lstyle", short "lwidth"] Nothing,
-      NonVirtual int_ "DistancetoLine" [int "px", int "py", double "xp1", double "yp1", double "xp2", double "yp2"] Nothing,
-      Virtual short_ "GetLineColor" [] Nothing,
-      Virtual short_ "GetLineStyle" [] Nothing,
-      Virtual short_ "GetLineWidth" [] Nothing,
-      --   , Virtual void_ "Modify" []
-      Virtual void_ "ResetAttLine" [cstring "option"] Nothing,
+      NonVirtual FFIInterruptible int_ "DistancetoLine" [int "px", int "py", double "xp1", double "yp1", double "xp2", double "yp2"] Nothing,
+      Virtual FFIInterruptible short_ "GetLineColor" [] Nothing,
+      Virtual FFIInterruptible short_ "GetLineStyle" [] Nothing,
+      Virtual FFIInterruptible short_ "GetLineWidth" [] Nothing,
+      --   , Virtual FFIInterruptible void_ "Modify" []
+      Virtual FFIInterruptible void_ "ResetAttLine" [cstring "option"] Nothing,
       -- SaveLineAttributes
-      Virtual void_ "SetLineAttributes" [] Nothing,
-      Virtual void_ "SetLineColor" [short "lcolor"] Nothing,
-      Virtual void_ "SetLineStyle" [short "lstyle"] Nothing,
-      Virtual void_ "SetLineWidth" [short "lwidth"] Nothing
+      Virtual FFIInterruptible void_ "SetLineAttributes" [] Nothing,
+      Virtual FFIInterruptible void_ "SetLineColor" [short "lcolor"] Nothing,
+      Virtual FFIInterruptible void_ "SetLineStyle" [short "lstyle"] Nothing,
+      Virtual FFIInterruptible void_ "SetLineWidth" [short "lwidth"] Nothing
     ]
 
 tAttMarker :: Class
@@ -325,15 +326,15 @@ tAttMarker =
     "TAttMarker"
     [deletable]
     [ Constructor [short "color", short "style", short "msize"] Nothing,
-      Virtual short_ "GetMarkerColor" [] Nothing,
-      Virtual short_ "GetMarkerStyle" [] Nothing,
-      Virtual float_ "GetMarkerSize" [] Nothing,
+      Virtual FFIInterruptible short_ "GetMarkerColor" [] Nothing,
+      Virtual FFIInterruptible short_ "GetMarkerStyle" [] Nothing,
+      Virtual FFIInterruptible float_ "GetMarkerSize" [] Nothing,
       -- Modify
-      Virtual void_ "ResetAttMarker" [cstring "option"] Nothing,
-      Virtual void_ "SetMarkerAttributes" [] Nothing,
-      Virtual void_ "SetMarkerColor" [short "tcolor"] Nothing,
-      Virtual void_ "SetMarkerStyle" [short "mstyle"] Nothing,
-      Virtual void_ "SetMarkerSize" [short "msize"] Nothing
+      Virtual FFIInterruptible void_ "ResetAttMarker" [cstring "option"] Nothing,
+      Virtual FFIInterruptible void_ "SetMarkerAttributes" [] Nothing,
+      Virtual FFIInterruptible void_ "SetMarkerColor" [short "tcolor"] Nothing,
+      Virtual FFIInterruptible void_ "SetMarkerStyle" [short "mstyle"] Nothing,
+      Virtual FFIInterruptible void_ "SetMarkerSize" [short "msize"] Nothing
     ]
 
 tAttPad :: Class
@@ -342,42 +343,42 @@ tAttPad =
     "TAttPad"
     [deletable]
     [ Constructor [] Nothing,
-      NonVirtual float_ "GetBottomMargin" [] Nothing,
-      NonVirtual float_ "GetLeftMargin" [] Nothing,
-      NonVirtual float_ "GetRightMargin" [] Nothing,
-      NonVirtual float_ "GetTopMargin" [] Nothing,
-      NonVirtual float_ "GetAfile" [] Nothing,
-      NonVirtual float_ "GetXfile" [] Nothing,
-      NonVirtual float_ "GetYfile" [] Nothing,
-      NonVirtual float_ "GetAstat" [] Nothing,
-      NonVirtual float_ "GetXstat" [] Nothing,
-      NonVirtual float_ "GetYstat" [] Nothing,
-      NonVirtual short_ "GetFrameFillColor" [] Nothing,
-      NonVirtual short_ "GetFrameLineColor" [] Nothing,
-      NonVirtual short_ "GetFrameFillStyle" [] Nothing,
-      NonVirtual short_ "GetFrameLineStyle" [] Nothing,
-      NonVirtual short_ "GetFrameLineWidth" [] Nothing,
-      NonVirtual short_ "GetFrameBorderSize" [] Nothing,
-      NonVirtual short_ "GetFrameBorderMode" [] Nothing,
-      Virtual void_ "ResetAttPad" [cstring "option"] Nothing,
-      Virtual void_ "SetBottomMargin" [float "bottommargin"] Nothing,
-      Virtual void_ "SetLeftMargin" [float "leftmargin"] Nothing,
-      Virtual void_ "SetRightMargin" [float "rightmargin"] Nothing,
-      Virtual void_ "SetTopMargin" [float "topmargin"] Nothing,
-      Virtual void_ "SetMargin" [float "left", float "right", float "bottom", float "top"] Nothing,
-      Virtual void_ "SetAfile" [float "afile"] Nothing,
-      Virtual void_ "SetXfile" [float "xfile"] Nothing,
-      Virtual void_ "SetYfile" [float "yfile"] Nothing,
-      Virtual void_ "SetAstat" [float "astat"] Nothing,
-      Virtual void_ "SetXstat" [float "xstat"] Nothing,
-      Virtual void_ "SetYstat" [float "ystat"] Nothing,
-      NonVirtual void_ "SetFrameFillColor" [short "color"] Nothing,
-      NonVirtual void_ "SetFrameLineColor" [short "color"] Nothing,
-      NonVirtual void_ "SetFrameFillStyle" [short "styl"] Nothing,
-      NonVirtual void_ "SetFrameLineStyle" [short "styl"] Nothing,
-      NonVirtual void_ "SetFrameLineWidth" [short "width"] Nothing,
-      NonVirtual void_ "SetFrameBorderSize" [short "size"] Nothing,
-      NonVirtual void_ "SetFrameBorderMode" [int "mode"] Nothing
+      NonVirtual FFIInterruptible float_ "GetBottomMargin" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetLeftMargin" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetRightMargin" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetTopMargin" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetAfile" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetXfile" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetYfile" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetAstat" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetXstat" [] Nothing,
+      NonVirtual FFIInterruptible float_ "GetYstat" [] Nothing,
+      NonVirtual FFIInterruptible short_ "GetFrameFillColor" [] Nothing,
+      NonVirtual FFIInterruptible short_ "GetFrameLineColor" [] Nothing,
+      NonVirtual FFIInterruptible short_ "GetFrameFillStyle" [] Nothing,
+      NonVirtual FFIInterruptible short_ "GetFrameLineStyle" [] Nothing,
+      NonVirtual FFIInterruptible short_ "GetFrameLineWidth" [] Nothing,
+      NonVirtual FFIInterruptible short_ "GetFrameBorderSize" [] Nothing,
+      NonVirtual FFIInterruptible short_ "GetFrameBorderMode" [] Nothing,
+      Virtual FFIInterruptible void_ "ResetAttPad" [cstring "option"] Nothing,
+      Virtual FFIInterruptible void_ "SetBottomMargin" [float "bottommargin"] Nothing,
+      Virtual FFIInterruptible void_ "SetLeftMargin" [float "leftmargin"] Nothing,
+      Virtual FFIInterruptible void_ "SetRightMargin" [float "rightmargin"] Nothing,
+      Virtual FFIInterruptible void_ "SetTopMargin" [float "topmargin"] Nothing,
+      Virtual FFIInterruptible void_ "SetMargin" [float "left", float "right", float "bottom", float "top"] Nothing,
+      Virtual FFIInterruptible void_ "SetAfile" [float "afile"] Nothing,
+      Virtual FFIInterruptible void_ "SetXfile" [float "xfile"] Nothing,
+      Virtual FFIInterruptible void_ "SetYfile" [float "yfile"] Nothing,
+      Virtual FFIInterruptible void_ "SetAstat" [float "astat"] Nothing,
+      Virtual FFIInterruptible void_ "SetXstat" [float "xstat"] Nothing,
+      Virtual FFIInterruptible void_ "SetYstat" [float "ystat"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetFrameFillColor" [short "color"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetFrameLineColor" [short "color"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetFrameFillStyle" [short "styl"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetFrameLineStyle" [short "styl"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetFrameLineWidth" [short "width"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetFrameBorderSize" [short "size"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetFrameBorderMode" [int "mode"] Nothing
     ]
 
 {-
@@ -392,20 +393,20 @@ tAttText =
     "TAttText"
     [deletable]
     [ Constructor [int "align", float "angle", short "color", short "font", float "tsize"] Nothing,
-      Virtual short_ "GetTextAlign" [] Nothing,
-      Virtual float_ "GetTextAngle" [] Nothing,
-      Virtual short_ "GetTextColor" [] Nothing,
-      Virtual short_ "GetTextFont" [] Nothing,
-      Virtual float_ "GetTextSize" [] Nothing,
-      Virtual void_ "ResetAttText" [cstring "toption"] Nothing,
+      Virtual FFIInterruptible short_ "GetTextAlign" [] Nothing,
+      Virtual FFIInterruptible float_ "GetTextAngle" [] Nothing,
+      Virtual FFIInterruptible short_ "GetTextColor" [] Nothing,
+      Virtual FFIInterruptible short_ "GetTextFont" [] Nothing,
+      Virtual FFIInterruptible float_ "GetTextSize" [] Nothing,
+      Virtual FFIInterruptible void_ "ResetAttText" [cstring "toption"] Nothing,
       -- SaveTextAttributes
-      Virtual void_ "SetTextAttributes" [] Nothing,
-      Virtual void_ "SetTextAlign" [short "align"] Nothing,
-      Virtual void_ "SetTextAngle" [float "tangle"] Nothing,
-      Virtual void_ "SetTextColor" [int "tcolor"] Nothing,
-      Virtual void_ "SetTextFont" [short "tfont"] Nothing,
-      Virtual void_ "SetTextSize" [float "tsize"] Nothing,
-      Virtual void_ "SetTextSizePixels" [int "npixels"] Nothing
+      Virtual FFIInterruptible void_ "SetTextAttributes" [] Nothing,
+      Virtual FFIInterruptible void_ "SetTextAlign" [short "align"] Nothing,
+      Virtual FFIInterruptible void_ "SetTextAngle" [float "tangle"] Nothing,
+      Virtual FFIInterruptible void_ "SetTextColor" [int "tcolor"] Nothing,
+      Virtual FFIInterruptible void_ "SetTextFont" [short "tfont"] Nothing,
+      Virtual FFIInterruptible void_ "SetTextSize" [float "tsize"] Nothing,
+      Virtual FFIInterruptible void_ "SetTextSizePixels" [int "npixels"] Nothing
     ]
 
 ----------------
@@ -433,7 +434,7 @@ tColor =
     [tNamed]
     [ Constructor [] (Just "newTColor_"),
       Constructor [float "r", float "g", float "b", float "a"] Nothing,
-      Static (CPT (CPTClassRef tArrayI) Const) "GetPalette" [] Nothing
+      Static FFIInterruptible (CPT (CPTClassRef tArrayI) Const) "GetPalette" [] Nothing
     ]
 
 ----------------
@@ -446,14 +447,14 @@ tDatime =
     "TDatime"
     [deletable]
     [ Constructor [int "year", int "month", int "day", int "hour", int "min", int "sec"] Nothing,
-      Virtual uint_ "Convert" [bool "toGMT"] Nothing,
-      NonVirtual int_ "GetDay" [] Nothing,
-      NonVirtual int_ "GetHour" [] Nothing,
-      NonVirtual int_ "GetMinute" [] Nothing,
-      NonVirtual int_ "GetSecond" [] Nothing,
-      NonVirtual int_ "GetYear" [] Nothing,
-      NonVirtual int_ "GetMonth" [] Nothing,
-      Virtual void_ "Set" [uint "tloc"] (Just "setTDatime")
+      Virtual FFIInterruptible uint_ "Convert" [bool "toGMT"] Nothing,
+      NonVirtual FFIInterruptible int_ "GetDay" [] Nothing,
+      NonVirtual FFIInterruptible int_ "GetHour" [] Nothing,
+      NonVirtual FFIInterruptible int_ "GetMinute" [] Nothing,
+      NonVirtual FFIInterruptible int_ "GetSecond" [] Nothing,
+      NonVirtual FFIInterruptible int_ "GetYear" [] Nothing,
+      NonVirtual FFIInterruptible int_ "GetMonth" [] Nothing,
+      Virtual FFIInterruptible void_ "Set" [uint "tloc"] (Just "setTDatime")
     ]
 
 tDictionary :: Class
@@ -474,14 +475,14 @@ tDirectory =
   coreclass
     "TDirectory"
     [tNamed]
-    [ Static void_ "AddDirectory" [bool "add"] Nothing,
-      Static bool_ "AddDirectoryStatus" [] Nothing,
-      Virtual void_ "Append" [cppclass tObject "obj", bool "replace"] Nothing,
-      Virtual void_ "Add" [cppclass tObject "obj", bool "replace"] (Just "addD"),
-      Virtual int_ "AppendKey" [cppclass tKey "key"] Nothing,
-      Virtual void_ "Close" [cstring "option"] Nothing,
-      Virtual (cppclass_ tObject) "Get" [cstring "namecycle"] Nothing,
-      Virtual bool_ "cd" [cstring "path"] (Just "cd_TDirectory")
+    [ Static FFIInterruptible void_ "AddDirectory" [bool "add"] Nothing,
+      Static FFIInterruptible bool_ "AddDirectoryStatus" [] Nothing,
+      Virtual FFIInterruptible void_ "Append" [cppclass tObject "obj", bool "replace"] Nothing,
+      Virtual FFIInterruptible void_ "Add" [cppclass tObject "obj", bool "replace"] (Just "addD"),
+      Virtual FFIInterruptible int_ "AppendKey" [cppclass tKey "key"] Nothing,
+      Virtual FFIInterruptible void_ "Close" [cstring "option"] Nothing,
+      Virtual FFIInterruptible (cppclass_ tObject) "Get" [cstring "namecycle"] Nothing,
+      Virtual FFIInterruptible bool_ "cd" [cstring "path"] (Just "cd_TDirectory")
     ]
 
 ----------------
@@ -536,9 +537,9 @@ tNamed =
     "TNamed"
     [tObject]
     [ Constructor [cstring "name", cstring "title"] Nothing,
-      Virtual void_ "SetName" [cstring "name"] Nothing,
-      Virtual void_ "SetNameTitle" [cstring "name", cstring "title"] Nothing,
-      Virtual void_ "SetTitle" [cstring "name"] Nothing
+      Virtual FFIInterruptible void_ "SetName" [cstring "name"] Nothing,
+      Virtual FFIInterruptible void_ "SetNameTitle" [cstring "name", cstring "title"] Nothing,
+      Virtual FFIInterruptible void_ "SetTitle" [cstring "name"] Nothing
     ]
 
 ----------------
@@ -558,19 +559,19 @@ tObject =
     "TObject"
     [deletable]
     [ Constructor [] Nothing,
-      Virtual void_ "Clear" [cstring "option"] Nothing,
-      -- , Virtual int_ "DistancetoPrimitive" [int "px", int "py"]
-      Virtual void_ "Draw" [cstring "option"] Nothing,
-      -- , Virtual void_ "ExecuteEvent" [int "event", int "px", int "py"]
-      Virtual (cppclass_ tObject) "FindObject" [cstring "name"] Nothing,
-      Virtual cstring_ "GetName" [] Nothing,
-      Virtual (cppclass_ tClass) "IsA" [] Nothing,
-      Virtual void_ "Paint" [cstring "option"] Nothing,
-      Virtual void_ "Print" [cstring "option"] (Just "printObj"),
-      Virtual void_ "SaveAs" [cstring "filename", cstring "option"] Nothing,
-      Virtual int_ "Write" [cstring "name", int "option", int "bufsize"] Nothing,
-      Virtual int_ "Write" [] (Just "Write_"),
-      Static bool_ "GetObjectStat" [] Nothing
+      Virtual FFIInterruptible void_ "Clear" [cstring "option"] Nothing,
+      -- , Virtual FFIInterruptible int_ "DistancetoPrimitive" [int "px", int "py"]
+      Virtual FFIInterruptible void_ "Draw" [cstring "option"] Nothing,
+      -- , Virtual FFIInterruptible void_ "ExecuteEvent" [int "event", int "px", int "py"]
+      Virtual FFIInterruptible (cppclass_ tObject) "FindObject" [cstring "name"] Nothing,
+      Virtual FFIInterruptible cstring_ "GetName" [] Nothing,
+      Virtual FFIInterruptible (cppclass_ tClass) "IsA" [] Nothing,
+      Virtual FFIInterruptible void_ "Paint" [cstring "option"] Nothing,
+      Virtual FFIInterruptible void_ "Print" [cstring "option"] (Just "printObj"),
+      Virtual FFIInterruptible void_ "SaveAs" [cstring "filename", cstring "option"] Nothing,
+      Virtual FFIInterruptible int_ "Write" [cstring "name", int "option", int "bufsize"] Nothing,
+      Virtual FFIInterruptible int_ "Write" [] (Just "Write_"),
+      Static FFIInterruptible bool_ "GetObjectStat" [] Nothing
     ]
 
 ----------------
@@ -593,8 +594,8 @@ tROOT =
   coreclass
     "TROOT"
     [tDirectory]
-    [ NonVirtual (cppclass_ tGlobal) "GetGlobal" [cstring "name", bool "load"] Nothing,
-      Static bool_ "Initialized" [] Nothing
+    [ NonVirtual FFIInterruptible (cppclass_ tGlobal) "GetGlobal" [cstring "name", bool "load"] Nothing,
+      Static FFIInterruptible bool_ "Initialized" [] Nothing
     ]
 
 ----------------
@@ -621,16 +622,16 @@ tStyle =
   coreclass
     "TStyle"
     [tNamed, tAttLine, tAttFill, tAttMarker, tAttText]
-    [ NonVirtual void_ "SetCanvasPreferGL" [bool "prefer"] Nothing,
-      NonVirtual void_ "SetOptDate" [int "optdate"] Nothing,
-      NonVirtual void_ "SetOptFile" [int "file"] Nothing,
-      NonVirtual void_ "SetOptFit" [int "mode"] Nothing,
-      NonVirtual void_ "SetOptLogx" [int "logx"] Nothing,
-      NonVirtual void_ "SetOptLogy" [int "logy"] Nothing,
-      NonVirtual void_ "SetOptLogz" [int "logz"] Nothing,
-      NonVirtual void_ "SetOptStat" [int "mode"] Nothing,
-      NonVirtual void_ "SetOptTitle" [int "tit"] Nothing,
-      NonVirtual void_ "SetPalette" [int "ncolors"] Nothing
+    [ NonVirtual FFIInterruptible void_ "SetCanvasPreferGL" [bool "prefer"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetOptDate" [int "optdate"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetOptFile" [int "file"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetOptFit" [int "mode"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetOptLogx" [int "logx"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetOptLogy" [int "logy"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetOptLogz" [int "logz"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetOptStat" [int "mode"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetOptTitle" [int "tit"] Nothing,
+      NonVirtual FFIInterruptible void_ "SetPalette" [int "ncolors"] Nothing
     ]
 
 tSystem :: Class
@@ -638,7 +639,7 @@ tSystem =
   coreclass
     "TSystem"
     [tNamed]
-    [ Virtual bool_ "ProcessEvents" [] Nothing
+    [ Virtual FFIInterruptible bool_ "ProcessEvents" [] Nothing
     ]
 
 ----------------
@@ -654,11 +655,11 @@ tVirtualMutex =
       class_protected = Protected [],
       class_alias = Nothing,
       class_funcs =
-        [ Virtual int_ "CleanUp" [] Nothing,
-          Virtual self_ "Factory" [bool "recursive"] Nothing,
-          Virtual int_ "Lock" [] Nothing,
-          Virtual int_ "TryLock" [] Nothing,
-          Virtual int_ "UnLock" [] Nothing
+        [ Virtual FFIInterruptible int_ "CleanUp" [] Nothing,
+          Virtual FFIInterruptible self_ "Factory" [bool "recursive"] Nothing,
+          Virtual FFIInterruptible int_ "Lock" [] Nothing,
+          Virtual FFIInterruptible int_ "TryLock" [] Nothing,
+          Virtual FFIInterruptible int_ "UnLock" [] Nothing
         ],
       class_vars = [],
       class_tmpl_funcs = []
@@ -669,14 +670,14 @@ tVirtualPad =
   coreclass
     "TVirtualPad"
     [tObject, tAttLine, tAttFill, tAttPad, tQObject]
-    [ Virtual self_ "cd" [int "subpadnumber"] Nothing,
-      Virtual void_ "Divide" [int "nx", int "ny", float "xmargin", float "ymargin", int "color"] (Just "divide_tvirtualpad"),
-      Virtual void_ "Modified" [bool "flag"] Nothing,
-      Virtual void_ "Range" [double "x1", double "y1", double "x2", double "y2"] Nothing,
-      Virtual void_ "SetLogx" [int "value"] Nothing,
-      Virtual void_ "SetLogy" [int "value"] Nothing,
-      Virtual void_ "SetLogz" [int "value"] Nothing,
-      Virtual void_ "Update" [] Nothing
+    [ Virtual FFIInterruptible self_ "cd" [int "subpadnumber"] Nothing,
+      Virtual FFIInterruptible void_ "Divide" [int "nx", int "ny", float "xmargin", float "ymargin", int "color"] (Just "divide_tvirtualpad"),
+      Virtual FFIInterruptible void_ "Modified" [bool "flag"] Nothing,
+      Virtual FFIInterruptible void_ "Range" [double "x1", double "y1", double "x2", double "y2"] Nothing,
+      Virtual FFIInterruptible void_ "SetLogx" [int "value"] Nothing,
+      Virtual FFIInterruptible void_ "SetLogy" [int "value"] Nothing,
+      Virtual FFIInterruptible void_ "SetLogz" [int "value"] Nothing,
+      Virtual FFIInterruptible void_ "Update" [] Nothing
     ]
 
 core_classes :: [Class]
@@ -724,7 +725,7 @@ core_classes =
 
 core_topfunctions :: [TopLevel]
 core_topfunctions =
-  [ TLOrdinary (TopLevelFunction (cppclass_ tROOT) "GetROOT" [] Nothing),
+  [ TLOrdinary (TopLevelFunction FFIInterruptible (cppclass_ tROOT) "GetROOT" [] Nothing),
     TLOrdinary (TopLevelVariable (cppclass_ tROOT) "gROOT" Nothing),
     TLOrdinary (TopLevelVariable (cppclass_ tSystem) "gSystem" Nothing),
     TLOrdinary (TopLevelVariable (cppclass_ tStyle) "gStyle" Nothing)

@@ -2,19 +2,15 @@
   "nodes": {
     "fficxx": {
       "inputs": {
-        "flake-utils": [
-          "flake-utils"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "flake-utils": "flake-utils",
+        "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1690582437,
-        "narHash": "sha256-GFcfVYDeJ3F2Rgjm2PfUVMvBAycWCEWPZFkE/5yECV8=",
+        "lastModified": 1798254694,
+        "narHash": "sha256-oKyjlBlJV7/kWXFKYtlXPYM3GDR48HF6oBjensu+Exc=",
         "owner": "wavewave",
         "repo": "fficxx",
-        "rev": "f32cb4e1149d43b778a3772f6c033b3da70635b4",
+        "rev": "21925e066df7550be710fdf32f31b0acec90adc2",
         "type": "github"
       },
       "original": {
@@ -26,11 +22,11 @@
     },
     "flake-utils": {
       "locked": {
-        "lastModified": 1667395993,
-        "narHash": "sha256-nuEHfE/LcWyuSWnS8t12N1wc105Qtau+/OdUAjtQ0rA=",
+        "lastModified": 1656928814,
+        "narHash": "sha256-RIFfgBuKz6Hp89yRr7+NR5tzIAbn52h8vT6vXkYjZoM=",
         "owner": "numtide",
         "repo": "flake-utils",
-        "rev": "5aed5285a952e0b949eb3ba02c12fa4fcfef535f",
+        "rev": "7e2a3b3dfd9af950a856d66b0a7d01e3c18aa249",
         "type": "github"
       },
       "original": {
@@ -41,16 +37,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1672420673,
-        "narHash": "sha256-M9KDKAaI/h4XZwymdnzOoLXR0M8/reXo9wDgKxRXu70=",
+        "lastModified": 1798117420,
+        "narHash": "sha256-3JbMOm22c9+edqJPdHHyrNy2zn7h1H2W5NJuYBT8C/M=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "171ac46b9f63ec61166307af9f4aff03377f88a6",
+        "rev": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "master",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -58,8 +54,14 @@
     "root": {
       "inputs": {
         "fficxx": "fficxx",
-        "flake-utils": "flake-utils",
-        "nixpkgs": "nixpkgs"
+        "flake-utils": [
+          "fficxx",
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "fficxx",
+          "nixpkgs"
+        ]
       }
     }
   },

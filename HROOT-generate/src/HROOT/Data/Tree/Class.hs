@@ -23,6 +23,7 @@ import FFICXX.Generate.Type.Config
     ModuleUnitImports (..),
     modImports,
   )
+import FFICXX.Runtime.Types (FFISafety (..))
 import HROOT.Data.Core.Class (tAttFill, tAttLine, tAttMarker, tNamed)
 
 treecabal :: Cabal
@@ -71,8 +72,8 @@ tChain =
     "TChain"
     [tTree]
     [ Constructor [cstring "name", cstring "title"] Nothing,
-      Virtual int_ "Add" [cppclass tChain "chain"] (Just "addChain"),
-      Virtual int_ "Add" [cstring "name", long "nentries"] (Just "addChain1")
+      Virtual FFIInterruptible int_ "Add" [cppclass tChain "chain"] (Just "addChain"),
+      Virtual FFIInterruptible int_ "Add" [cstring "name", long "nentries"] (Just "addChain1")
     ]
 
 tTree :: Class
@@ -81,9 +82,9 @@ tTree =
     "TTree"
     [tNamed, tAttLine, tAttFill, tAttMarker]
     [ Constructor [cstring "name", cstring "title", int "splitlevel"] Nothing,
-      Virtual int_ "Branch" [cstring "folder", int "bufsize", int "splitlevel"] Nothing,
-      Virtual (cppclass_ tBranch) "Branch" [cstring "name", voidp "address", cstring "leaflist", int "bufsize"] (Just "branch1"),
-      Virtual int_ "Fill" [] (Just "fillTree")
+      Virtual FFIInterruptible int_ "Branch" [cstring "folder", int "bufsize", int "splitlevel"] Nothing,
+      Virtual FFIInterruptible (cppclass_ tBranch) "Branch" [cstring "name", voidp "address", cstring "leaflist", int "bufsize"] (Just "branch1"),
+      Virtual FFIInterruptible int_ "Fill" [] (Just "fillTree")
     ]
 
 tree_classes :: [Class]

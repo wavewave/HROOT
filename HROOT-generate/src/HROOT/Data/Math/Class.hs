@@ -15,6 +15,7 @@ import FFICXX.Generate.Type.Config
     ModuleUnitImports (..),
     modImports,
   )
+import FFICXX.Runtime.Types (FFISafety (..))
 import HROOT.Data.Core.Class (tNamed)
 
 mathcabal :: Cabal
@@ -59,10 +60,10 @@ tRandom =
     "TRandom"
     [tNamed]
     [ Constructor [int "seed"] Nothing,
-      Virtual int_ "GetSeed" [] Nothing,
-      Virtual double_ "Gaus" [double "mean", double "sigma"] Nothing,
-      Virtual void_ "SetSeed" [int "seed"] Nothing,
-      Virtual double_ "Uniform" [double "x1", double "x2"] Nothing
+      Virtual FFIInterruptible int_ "GetSeed" [] Nothing,
+      Virtual FFIInterruptible double_ "Gaus" [double "mean", double "sigma"] Nothing,
+      Virtual FFIInterruptible void_ "SetSeed" [int "seed"] Nothing,
+      Virtual FFIInterruptible double_ "Uniform" [double "x1", double "x2"] Nothing
     ]
 
 -- rootFitFitResult :: Class

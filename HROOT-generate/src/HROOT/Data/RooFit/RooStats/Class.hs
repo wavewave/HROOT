@@ -24,6 +24,7 @@ import FFICXX.Generate.Type.Config
     ModuleUnitImports (..),
     modImports,
   )
+import FFICXX.Runtime.Types (FFISafety (..))
 import HROOT.Data.Core.Class (deletable, tNamed)
 import HROOT.Data.RooFit.Class
   ( rooAbsData,
@@ -76,24 +77,24 @@ modelConfig =
     "ModelConfig"
     [tNamed]
     [ Constructor [cstring "name", cstring "title"] Nothing,
-      NonVirtual (cppclass_ rooAbsPdf) "GetPdf" [] Nothing,
-      NonVirtual (cppclass_ rooAbsPdf) "GetPriorPdf" [] Nothing,
-      NonVirtual (cppclass_ rooAbsData) "GetProtoData" [] Nothing,
-      NonVirtual (cppclass_ rooArgSet) "GetParametersOfInterest" [] Nothing,
-      NonVirtual (cppclass_ rooArgSet) "GetNuisanceParameters" [] Nothing,
-      NonVirtual (cppclass_ rooArgSet) "GetConstraintParameters" [] Nothing,
-      NonVirtual (cppclass_ rooArgSet) "GetObservables" [] Nothing,
-      NonVirtual (cppclass_ rooArgSet) "GetConditionalObservables" [] Nothing,
-      NonVirtual (cppclass_ rooArgSet) "GetSnapshot" [] Nothing,
-      NonVirtual (cppclass_ rooWorkspace) "GetWS" [] Nothing,
-      Virtual void_ "SetWorkspace" [cppclassref rooWorkspace "ws"] Nothing,
-      Virtual void_ "SetPdf" [cppclassref rooAbsPdf "pdf"] Nothing,
-      Virtual void_ "SetPriorPdf" [cppclassref rooAbsPdf "pdf"] Nothing,
-      Virtual void_ "SetProtoData" [cppclassref rooAbsData "dat"] Nothing,
-      Virtual void_ "SetObservables" [cppclassref rooArgSet "set"] Nothing,
-      Virtual void_ "SetConditionalObservables" [cppclassref rooArgSet "set"] Nothing,
-      Virtual void_ "SetNuisanceParameters" [cppclassref rooArgSet "set"] Nothing,
-      Virtual void_ "SetParametersOfInterest" [cppclassref rooArgSet "set"] Nothing
+      NonVirtual FFIInterruptible (cppclass_ rooAbsPdf) "GetPdf" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooAbsPdf) "GetPriorPdf" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooAbsData) "GetProtoData" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooArgSet) "GetParametersOfInterest" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooArgSet) "GetNuisanceParameters" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooArgSet) "GetConstraintParameters" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooArgSet) "GetObservables" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooArgSet) "GetConditionalObservables" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooArgSet) "GetSnapshot" [] Nothing,
+      NonVirtual FFIInterruptible (cppclass_ rooWorkspace) "GetWS" [] Nothing,
+      Virtual FFIInterruptible void_ "SetWorkspace" [cppclassref rooWorkspace "ws"] Nothing,
+      Virtual FFIInterruptible void_ "SetPdf" [cppclassref rooAbsPdf "pdf"] Nothing,
+      Virtual FFIInterruptible void_ "SetPriorPdf" [cppclassref rooAbsPdf "pdf"] Nothing,
+      Virtual FFIInterruptible void_ "SetProtoData" [cppclassref rooAbsData "dat"] Nothing,
+      Virtual FFIInterruptible void_ "SetObservables" [cppclassref rooArgSet "set"] Nothing,
+      Virtual FFIInterruptible void_ "SetConditionalObservables" [cppclassref rooArgSet "set"] Nothing,
+      Virtual FFIInterruptible void_ "SetNuisanceParameters" [cppclassref rooArgSet "set"] Nothing,
+      Virtual FFIInterruptible void_ "SetParametersOfInterest" [cppclassref rooArgSet "set"] Nothing
     ]
 
 testStatistic :: Class
@@ -105,8 +106,8 @@ testStatistic =
       class_protected = Protected [],
       class_alias = Nothing,
       class_funcs =
-        [ Virtual double_ "Evaluate" [cppclassref rooAbsData "dat", cppclassref rooArgSet "paramsOfInterest"] Nothing
-        -- , Virtual "GetVarName"
+        [ Virtual FFIInterruptible double_ "Evaluate" [cppclassref rooAbsData "dat", cppclassref rooArgSet "paramsOfInterest"] Nothing
+        -- , Virtual FFIInterruptible "GetVarName"
         ],
       class_vars = [],
       class_tmpl_funcs = []
@@ -129,13 +130,13 @@ intervalCalculator =
       class_protected = Protected [],
       class_alias = Nothing,
       class_funcs =
-        [ Virtual (cppclass_ confInterval) "GetInterval" [] (Just "getInterval_IntervalCalculator"),
-          Virtual double_ "Size" [] Nothing,
-          Virtual double_ "ConfidenceLevel" [] (Just "confidenceLevel_IntervalCalculator"),
-          Virtual void_ "SetData" [cppclassref rooAbsData "dat"] Nothing,
-          Virtual void_ "SetModel" [cppclassref modelConfig "model"] Nothing,
-          Virtual void_ "SetTestSize" [double "size"] Nothing,
-          Virtual void_ "SetConfidenceLevel" [double "cl"] (Just "setConfidenceLevel_IntervalCalculator")
+        [ Virtual FFIInterruptible (cppclass_ confInterval) "GetInterval" [] (Just "getInterval_IntervalCalculator"),
+          Virtual FFIInterruptible double_ "Size" [] Nothing,
+          Virtual FFIInterruptible double_ "ConfidenceLevel" [] (Just "confidenceLevel_IntervalCalculator"),
+          Virtual FFIInterruptible void_ "SetData" [cppclassref rooAbsData "dat"] Nothing,
+          Virtual FFIInterruptible void_ "SetModel" [cppclassref modelConfig "model"] Nothing,
+          Virtual FFIInterruptible void_ "SetTestSize" [double "size"] Nothing,
+          Virtual FFIInterruptible void_ "SetConfidenceLevel" [double "cl"] (Just "setConfidenceLevel_IntervalCalculator")
         ],
       class_vars = [],
       class_tmpl_funcs = []
@@ -146,10 +147,10 @@ confInterval =
   roostatsclass
     "ConfInterval"
     [tNamed]
-    [ Virtual bool_ "IsInInterval" [cppclassref rooArgSet "set"] Nothing,
-      Virtual void_ "SetConfidenceLevel" [double "cl"] Nothing,
-      Virtual double_ "ConfidenceLevel" [] Nothing,
-      Virtual (cppclass_ rooArgSet) "GetParameters" [] Nothing
+    [ Virtual FFIInterruptible bool_ "IsInInterval" [cppclassref rooArgSet "set"] Nothing,
+      Virtual FFIInterruptible void_ "SetConfidenceLevel" [double "cl"] Nothing,
+      Virtual FFIInterruptible double_ "ConfidenceLevel" [] Nothing,
+      Virtual FFIInterruptible (cppclass_ rooArgSet) "GetParameters" [] Nothing
     ]
 
 -- unfortunately, some compilation error happened for hypoTestCalculator
@@ -163,11 +164,11 @@ hypoTestCalculator =
       class_protected = Protected [],
       class_alias = Nothing,
       class_funcs =
-        [ Virtual (cppclass_ hypoTestResult) "GetHypoTest" [] Nothing,
-          Virtual void_ "SetNullModel" [cppclassref modelConfig "model"] Nothing,
-          Virtual void_ "SetAlternateModel" [cppclassref modelConfig "model"] Nothing,
-          Virtual void_ "SetData" [cppclassref rooAbsData "dat"] (Just "setData_hypoTestCalculator"),
-          Virtual void_ "SetCommonModel" [cppclassref modelConfig "model"] Nothing
+        [ Virtual FFIInterruptible (cppclass_ hypoTestResult) "GetHypoTest" [] Nothing,
+          Virtual FFIInterruptible void_ "SetNullModel" [cppclassref modelConfig "model"] Nothing,
+          Virtual FFIInterruptible void_ "SetAlternateModel" [cppclassref modelConfig "model"] Nothing,
+          Virtual FFIInterruptible void_ "SetData" [cppclassref rooAbsData "dat"] (Just "setData_hypoTestCalculator"),
+          Virtual FFIInterruptible void_ "SetCommonModel" [cppclassref modelConfig "model"] Nothing
         ],
       class_vars = [],
       class_tmpl_funcs = []
@@ -178,7 +179,7 @@ combinedCalculator =
   roostatsclass
     "CombinedCalculator"
     [intervalCalculator, hypoTestCalculator]
-    [ Virtual void_ "SetConditionalObservables" [cppclassref rooArgSet "set"] (Just "setConditionalObservables_CombinedCalculator")
+    [ Virtual FFIInterruptible void_ "SetConditionalObservables" [cppclassref rooArgSet "set"] (Just "setConditionalObservables_CombinedCalculator")
     ]
 
 profileLikelihoodCalculator :: Class
@@ -187,7 +188,7 @@ profileLikelihoodCalculator =
     "ProfileLikelihoodCalculator"
     [combinedCalculator]
     [ Constructor [cppclassref rooAbsData "data", cppclassref modelConfig "model"] Nothing,
-      Virtual void_ "SetNullParameters" [cppclassref rooArgSet "set"] Nothing
+      Virtual FFIInterruptible void_ "SetNullParameters" [cppclassref rooArgSet "set"] Nothing
     ]
 
 likelihoodIntervalPlot :: Class
@@ -210,12 +211,12 @@ hypoTestResult =
   roostatsclass
     "HypoTestResult"
     [tNamed]
-    [ Virtual double_ "NullPValue" [] Nothing,
-      Virtual double_ "AlternatePValue" [] Nothing,
-      Virtual double_ "CLb" [] Nothing,
-      Virtual double_ "CLsplusb" [] Nothing,
-      Virtual double_ "CLs" [] Nothing,
-      Virtual double_ "Significance" [] Nothing
+    [ Virtual FFIInterruptible double_ "NullPValue" [] Nothing,
+      Virtual FFIInterruptible double_ "AlternatePValue" [] Nothing,
+      Virtual FFIInterruptible double_ "CLb" [] Nothing,
+      Virtual FFIInterruptible double_ "CLsplusb" [] Nothing,
+      Virtual FFIInterruptible double_ "CLs" [] Nothing,
+      Virtual FFIInterruptible double_ "Significance" [] Nothing
     ]
 
 samplingDistribution :: Class
